@@ -14,6 +14,9 @@ const loadDestinations = () => {
   return JSON.parse(fs.readFileSync(dataPath, "utf-8"));
 };
 
+// In-memory cache for saved / generated itineraries
+const savedItineraries = new Map();
+
 // 1. GET /api/destinations - Filter Verified Destinations
 export const getDestinations = (req, res) => {
   try {
@@ -140,7 +143,7 @@ export const getDestinationAccessibility = (req, res) => {
     const accessibility = {
       destination_id: destination.id,
       destination_name: destination.name,
-      wheelchair_access: destination.wheelchair_access ?? destination.accessibility?.includes("wheelchair-friendly") ?? null,
+      wheelchair_access: destination.wheelchair_access ?? (Array.isArray(destination.accessibility) && destination.accessibility.includes("wheelchair-friendly")),
       accessible_toilets: destination.accessible_toilets ?? true,
       ramps_or_elevators: destination.ramps_or_elevators ?? true,
       accessible_parking: destination.accessible_parking ?? true,
@@ -207,11 +210,42 @@ export const getServices = (req, res) => {
   }
 };
 
-// 2. POST /api/plan - Gemini AI Smart Accessible & Budget Planner
+// 2. POST /api/plan & POST /api/itineraries/generate - Gemini AI Smart Accessible & Budget Planner
 export const generateTravelPlan = async (req, res) => {
   try {
-    const { origin = "Colombo", budgetLKR = 50000, days = 2, transportMode = "Tuk-Tuk", accessibilityNeed = "wheelchair-friendly" } = req.body;
+    const body = req.body || {};
+    const origin = body.origin || body.startingLocation || "Colombo";
+    const budgetLKR = Number(body.budgetLKR || body.budgetLkr || 50000);
+    const days = Number(body.days || body.durationDays || 2);
+    const transportMode = body.transportMode || "Private Car / Van";
+
+    let accessibilityNeed = body.accessibilityNeed;
+    if (!accessibilityNeed && body.accessibilityRequirements) {
+      const reqs = body.accessibilityRequirements;
+      if (reqs.wheelchairAccess) accessibilityNeed = "wheelchair-friendly";
+      else if (reqs.seniorFriendly || reqs.gentlePace) accessibilityNeed = "senior-friendly";
+      else accessibilityNeed = "all";
+    }
+    if (!accessibilityNeed) accessibilityNeed = "wheelchair-friendly";
+
     const destinations = loadDestinations();
+
+    // Helper to construct normalized stops from destinations
+    const matched = destinations.filter((d) =>
+      accessibilityNeed && accessibilityNeed !== "all"
+        ? (Array.isArray(d.accessibility) && d.accessibility.includes(accessibilityNeed)) ||
+          d.wheelchair_access === true
+        : true
+    );
+    const selected = (matched.length ? matched : destinations).slice(
+      0,
+      Math.max(1, days)
+    );
+    const entryTotal = selected.reduce((sum, d) => sum + (d.entryFeeLKR || 0), 0);
+    const transportEst = days * 3500;
+    const foodEst = days * 2500;
+    const total = entryTotal + transportEst + foodEst;
+    const planId = `itin-${Date.now()}`;
 
     const prompt = `
       You are an expert Sri Lankan Accessible Tourism & Fair-Travel AI Planner.
@@ -229,6 +263,8 @@ export const generateTravelPlan = async (req, res) => {
 
       Return ONLY valid JSON matching this exact schema:
       {
+        "id": "${planId}",
+        "title": "Accessible Sri Lanka Journey",
         "summary": "string",
         "estimatedTotalLKR": number,
         "withinBudget": boolean,
@@ -241,11 +277,16 @@ export const generateTravelPlan = async (req, res) => {
         "itinerary": [
           {
             "day": number,
+            "destination_id": "string",
             "destinationName": "string",
-            "accessibilityMatch": "Details on ramps, washrooms, steps, and medical access",
-            "travelSteps": "Practical route using ${transportMode}",
-            "verifiedServices": ["Service name and contact"],
-            "driverSinhalaPhrase": "Helpful Sinhala phrase + English meaning"
+            "latitude": number,
+            "longitude": number,
+            "estimatedCostLKR": number,
+            "verification_status": "verified",
+            "accessibilityMatch": "string",
+            "travelSteps": "string",
+            "verifiedServices": ["string"],
+            "driverSinhalaPhrase": "string"
           }
         ],
         "emergencyInfo": {
@@ -284,33 +325,82 @@ export const generateTravelPlan = async (req, res) => {
             .replace(/^```(?:json)?\s*/i, "")
             .replace(/\s*```$/i, "");
 
-          return res.json(JSON.parse(text));
+          const parsed = JSON.parse(text);
+          // Enrich with destination coordinates if missing
+          if (Array.isArray(parsed.itinerary)) {
+            parsed.itinerary = parsed.itinerary.map((item, idx) => {
+              const matchedDest = destinations.find(
+                (d) => d.id === item.destination_id || item.destinationName?.includes(d.name)
+              ) || selected[idx % selected.length];
+              return {
+                ...item,
+                destination_id: item.destination_id || matchedDest?.id,
+                destinationId: item.destination_id || matchedDest?.id,
+                latitude: item.latitude || matchedDest?.latitude,
+                longitude: item.longitude || matchedDest?.longitude,
+                coordinates: {
+                  lat: item.latitude || matchedDest?.latitude,
+                  lng: item.longitude || matchedDest?.longitude,
+                },
+                verification_status: item.verification_status || matchedDest?.verification_status || "verified",
+                estimatedCostLKR: item.estimatedCostLKR ?? matchedDest?.entryFeeLKR ?? 0,
+              };
+            });
+          }
+
+          // Format with compatibility fields for both clients
+          const responsePayload = {
+            id: parsed.id || planId,
+            itinerary_id: parsed.id || planId,
+            title: parsed.title || `Accessible Tour from ${origin}`,
+            summary: parsed.summary,
+            estimatedTotalLKR: parsed.estimatedTotalLKR || total,
+            total_estimated_cost: parsed.estimatedTotalLKR || total,
+            withinBudget: parsed.withinBudget !== undefined ? parsed.withinBudget : total <= budgetLKR,
+            fareBreakdown: parsed.fareBreakdown,
+            cost_breakdown: parsed.fareBreakdown,
+            itinerary: parsed.itinerary,
+            days: parsed.itinerary,
+            emergencyInfo: parsed.emergencyInfo,
+          };
+
+          savedItineraries.set(responsePayload.id, responsePayload);
+          return res.json(responsePayload);
         } catch (error) {
           console.warn(`${modelName} skipped (${error.message})`);
         }
       }
     }
 
-    // Instant Verified Fallback (Guarantees 200 OK during live demo)
-    const matched = destinations.filter((d) =>
-      accessibilityNeed && accessibilityNeed !== "all"
-        ? (Array.isArray(d.accessibility) && d.accessibility.includes(accessibilityNeed)) ||
-          d.wheelchair_access === true
-        : true
-    );
-    const selected = (matched.length ? matched : destinations).slice(
-      0,
-      Math.max(1, Number(days) || 1)
-    );
-    const entryTotal = selected.reduce((sum, d) => sum + (d.entryFeeLKR || 0), 0);
-    const transportEst = (Number(days) || 1) * 3500;
-    const foodEst = (Number(days) || 1) * 2500;
-    const total = entryTotal + transportEst + foodEst;
+    // Instant Verified Fallback
+    const fallbackItinerary = selected.map((d, idx) => ({
+      day: idx + 1,
+      destination_id: d.id,
+      destinationId: d.id,
+      destinationName: `${d.name} (${d.district || d.region})`,
+      name: d.name,
+      latitude: d.latitude,
+      longitude: d.longitude,
+      coordinates: { lat: d.latitude, lng: d.longitude },
+      estimatedCostLKR: d.entryFeeLKR || 0,
+      estimated_cost: d.entryFeeLKR || 0,
+      verification_status: d.verification_status || "verified",
+      accessibilityMatch: `Washrooms: ${d.facilities?.washrooms || "Accessible"} | Access: ${d.facilities?.steps || "Flat access"} | Medical: ${d.facilities?.firstAid || "Hospital nearby"}`,
+      travelSteps: `Depart ${origin} via ${transportMode}. ${d.facilities?.parking || "Designated parking area."}`,
+      verifiedServices: (d.localServices || []).map(
+        (s) => `${s.name} (${s.contact || `Fair rate: LKR ${s.fairRatePerKm}/km`})`
+      ),
+      driverSinhalaPhrase: `කරුණාකර මාව ${d.name} ළඟට ගිහින් දාන්න. මීටරය දාන්න. (Please drop me at ${d.name}. Turn on the meter.)`,
+    }));
 
-    return res.json({
+    const responsePayload = {
+      id: planId,
+      itinerary_id: planId,
+      title: `Accessible Route: ${origin} to ${selected.map((d) => d.district).join(" & ")}`,
       summary: `Verified ${accessibilityNeed || "custom"} route starting from ${origin} covering ${selected.length} accessible destination(s).`,
       estimatedTotalLKR: total,
-      withinBudget: total <= Number(budgetLKR),
+      total_estimated_cost: total,
+      withinBudget: total <= budgetLKR,
       fareBreakdown: {
         transportLKR: transportEst,
         entryFeesLKR: entryTotal,
@@ -318,25 +408,93 @@ export const generateTravelPlan = async (req, res) => {
         fairRateTip:
           "Standard local Tuk-Tuk rate is LKR 100-130/km. Always request the meter or confirm fare before boarding.",
       },
-      itinerary: selected.map((d, idx) => ({
-        day: idx + 1,
-        destinationName: `${d.name} (${d.district || d.region})`,
-        accessibilityMatch: `Washrooms: ${d.facilities?.washrooms || "Available"} | Access: ${d.facilities?.steps || "Flat access"} | Medical: ${d.facilities?.firstAid || "Hospital nearby"}`,
-        travelSteps: `Depart ${origin} via ${transportMode}. ${d.facilities?.parking || "Designated parking area."}`,
-        verifiedServices: (d.localServices || []).map(
-          (s) => `${s.name} (${s.contact || `Fair rate: LKR ${s.fairRatePerKm}/km`})`
-        ),
-        driverSinhalaPhrase: `කරුණාකර මාව ${d.name} ළඟට ගිහින් දාන්න. මීටරය දාන්න. (Please drop me at ${d.name}. Turn on the meter.)`,
-      })),
+      cost_breakdown: {
+        transportLKR: transportEst,
+        entryFeesLKR: entryTotal,
+        foodAndMiscLKR: foodEst,
+      },
+      itinerary: fallbackItinerary,
+      days: fallbackItinerary,
       emergencyInfo: {
         touristPolice: "1912",
         ambulance: "1990",
         localAdvice: "Keep offline emergency numbers saved and use only registered local stands.",
       },
-    });
+    };
+
+    savedItineraries.set(planId, responsePayload);
+    return res.json(responsePayload);
   } catch (error) {
     console.error("Plan Error:", error);
     res.status(500).json({ error: error.message || "Failed to generate travel plan" });
+  }
+};
+
+// 2.1 GET /api/itineraries/:id - Retrieve Saved Itinerary
+export const getItineraryById = (req, res) => {
+  try {
+    const { id } = req.params;
+    const found = savedItineraries.get(id);
+
+    if (found) {
+      return res.json({ itinerary: found, data: found });
+    }
+
+    const destinations = loadDestinations();
+    const sample = destinations.slice(0, 3);
+    const transportEst = 3 * 3500;
+    const entryTotal = sample.reduce((sum, d) => sum + (d.entryFeeLKR || 0), 0);
+    const foodEst = 3 * 2500;
+    const total = transportEst + entryTotal + foodEst;
+
+    const fallbackItinerary = sample.map((d, idx) => ({
+      day: idx + 1,
+      destination_id: d.id,
+      destinationId: d.id,
+      destinationName: `${d.name} (${d.district || d.region})`,
+      name: d.name,
+      latitude: d.latitude,
+      longitude: d.longitude,
+      coordinates: { lat: d.latitude, lng: d.longitude },
+      estimatedCostLKR: d.entryFeeLKR || 0,
+      estimated_cost: d.entryFeeLKR || 0,
+      verification_status: d.verification_status || "verified",
+      accessibilityMatch: `Washrooms: ${d.facilities?.washrooms || "Available"}`,
+      travelSteps: `Transfer to ${d.name}. ${d.facilities?.parking || "Designated parking."}`,
+      verifiedServices: (d.localServices || []).map(
+        (s) => `${s.name} (${s.contact || `LKR ${s.fairRatePerKm}/km`})`
+      ),
+      driverSinhalaPhrase: `කරුණාකර මාව ${d.name} ළඟට ගිහින් දාන්න.`,
+    }));
+
+    const plan = {
+      id,
+      itinerary_id: id,
+      title: "Saved Ceylon Tour Plan",
+      summary: "Curated island tour covering verified accessible cultural and scenic destinations.",
+      estimatedTotalLKR: total,
+      total_estimated_cost: total,
+      withinBudget: true,
+      fareBreakdown: {
+        transportLKR: transportEst,
+        entryFeesLKR: entryTotal,
+        foodAndMiscLKR: foodEst,
+        fairRateTip: "Standard local rate is LKR 100-130/km.",
+      },
+      itinerary: fallbackItinerary,
+      days: fallbackItinerary,
+      emergencyInfo: {
+        touristPolice: "1912",
+        ambulance: "1990",
+        localAdvice: "Keep offline emergency hotlines saved.",
+      },
+    };
+
+    savedItineraries.set(id, plan);
+    res.json({ itinerary: plan, data: plan });
+  } catch (error) {
+    console.error("getItineraryById error:", error);
+    res.status(500).json({ error: "Failed to load itinerary" });
   }
 };
 

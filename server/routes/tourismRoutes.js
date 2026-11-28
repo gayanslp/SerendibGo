@@ -5,6 +5,7 @@ import {
   getDestinationAccessibility,
   getServices,
   generateTravelPlan,
+  getItineraryById,
   checkFairFare,
   getSurvivalCard,
   chatAssistant,
@@ -23,6 +24,7 @@ router.get("/services", getServices);
 // AI Travel Planner (supports both /plan and /itineraries/generate)
 router.post("/plan", generateTravelPlan);
 router.post("/itineraries/generate", generateTravelPlan);
+router.get("/itineraries/:id", getItineraryById);
 
 // Fair Fare & Anti-Scam
 router.post("/fare-check", checkFairFare);
