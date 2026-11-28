@@ -21,7 +21,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-sand-200/80 bg-sand-50/92 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           className="shrink-0 focus-visible:rounded-xl"
@@ -31,14 +31,14 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1">
+        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-0.5 min-w-0">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `rounded-xl px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
+                `rounded-xl px-2.5 py-2 text-[13px] font-medium transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-ocean-900/8 text-ocean-950 font-semibold'
                     : 'text-ocean-900/75 hover:bg-sand-100 hover:text-ocean-950'
@@ -51,13 +51,13 @@ export default function Navbar() {
         </nav>
 
         {/* Desktop controls */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           <div
-            className="inline-flex items-center rounded-xl border border-sand-200 bg-white px-2 py-1 shadow-xs"
+            className="inline-flex items-center rounded-xl border border-sand-200 bg-white px-1.5 py-1 shadow-xs"
             role="group"
             aria-label={t('nav.languageLabel')}
           >
-            <Globe className="ml-1 mr-1.5 h-3.5 w-3.5 text-ocean-700" aria-hidden="true" />
+            <Globe className="ml-1 mr-1 h-3.5 w-3.5 text-ocean-700" aria-hidden="true" />
             {languages.map((lang) => {
               const active = language === lang.code;
               return (
@@ -79,8 +79,8 @@ export default function Navbar() {
             })}
           </div>
 
-          <Button to="/trip-planner" variant="tropical" size="sm">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+          <Button to="/trip-planner" variant="tropical" size="sm" className="whitespace-nowrap">
+            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{t('nav.planTripCta')}</span>
           </Button>
         </div>

@@ -41,7 +41,11 @@ export default function PopularDestinationsSection() {
             <ErrorState
               title={t('popular.errorTitle')}
               description={t('popular.errorDescription')}
-              errorDetail={error.message}
+              errorDetail={
+                error.isNetworkError
+                  ? t('popular.networkErrorDetail')
+                  : error.message
+              }
               onRetry={refetch}
               retryLabel={t('popular.retry')}
             />

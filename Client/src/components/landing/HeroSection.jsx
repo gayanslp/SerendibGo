@@ -78,6 +78,8 @@ export default function HeroSection() {
                   aria-hidden="true"
                 />
                 <input
+                  id="hero-destination-search"
+                  name="q"
                   type="search"
                   value={query}
                   onChange={handleQueryChange}

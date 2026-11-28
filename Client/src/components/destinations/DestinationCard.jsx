@@ -1,7 +1,7 @@
 import { ArrowRight, Compass, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
-import StatusBadge from './StatusBadge';
+import StatusBadge from '../ui/StatusBadge';
 
 export default function DestinationCard({ destination }) {
   const { t } = useLanguage();

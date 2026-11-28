@@ -5,13 +5,13 @@ const si = {
   },
   nav: {
     home: 'මුල් පිටුව',
-    dashboard: 'උපකරණ පුවරුව',
+    dashboard: 'පුවරුව',
     destinations: 'ගමනාන්ත',
-    planner: 'AI සංචාර සැලසුම්කරු',
+    planner: 'AI සැලසුම',
     accessibility: 'ප්‍රවේශ්‍යතාව',
-    map: 'සංචාරක සිතියම',
-    assistant: 'AI සහායක',
-    planTripCta: 'සංචාරය සැලසුම් කරන්න',
+    map: 'සිතියම',
+    assistant: 'AI සහාය',
+    planTripCta: 'සැලසුම් කරන්න',
     languageLabel: 'භාෂාව',
     openMenu: 'මෙනුව විවෘත කරන්න',
     closeMenu: 'මෙනුව වසන්න',
@@ -46,6 +46,8 @@ const si = {
     errorTitle: 'සජීවී ගමනාන්ත පූරණය කළ නොහැක',
     errorDescription:
       'දැනට සේවාදායකය සමඟ සම්බන්ධ වීමට නොහැකි විය. කරුණාකර API සේවාව ක්‍රියාත්මක බව තහවුරු කර නැවත උත්සාහ කරන්න.',
+    networkErrorDetail:
+      'CeylonCompass සේවාදායකයට සම්බන්ධ විය නොහැක. කරුණාකර API සේවාව (port 5000) ක්‍රියාත්මක දැයි පරීක්ෂා කරන්න.',
     retry: 'නැවත උත්සාහ කරන්න',
     districtFallback: 'ශ්‍රී ලංකාව',
   },

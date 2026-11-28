@@ -5,13 +5,13 @@ const ta = {
   },
   nav: {
     home: 'முகப்பு',
-    dashboard: 'முகப்புப் பலகை',
+    dashboard: 'பலகை',
     destinations: 'இடங்கள்',
-    planner: 'AI பயணத் திட்டம்',
-    accessibility: 'அணுகல்தன்மை',
-    map: 'சுற்றுலா வரைபடம்',
-    assistant: 'AI உதவியாளர்',
-    planTripCta: 'பயணத்தைத் திட்டமிடு',
+    planner: 'AI திட்டம்',
+    accessibility: 'அணுகல்',
+    map: 'வரைபடம்',
+    assistant: 'AI உதவி',
+    planTripCta: 'திட்டமிடு',
     languageLabel: 'மொழி',
     openMenu: 'பட்டியலைத் திற',
     closeMenu: 'பட்டியலை மூடு',
@@ -46,6 +46,8 @@ const ta = {
     errorTitle: 'நேரடி இடங்களை ஏற்ற முடியவில்லை',
     errorDescription:
       'இப்போது சேவையகத்துடன் இணைக்க முடியவில்லை. API சேவை இயங்குவதை உறுதிசெய்து மீண்டும் முயற்சிக்கவும்.',
+    networkErrorDetail:
+      'CeylonCompass சேவையகத்தை அணுக முடியவில்லை. API சேவை (port 5000) இயங்குகிறதா என்பதைச் சரிபார்க்கவும்.',
     retry: 'மீண்டும் முயற்சி',
     districtFallback: 'இலங்கை',
   },

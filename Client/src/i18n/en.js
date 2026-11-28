@@ -21,7 +21,7 @@ const en = {
     heading: 'Discover Sri Lanka Your Way',
     subtitle:
       'Plan personalized island journeys with AI, explore curated cultural and natural wonders, and travel confidently with transparent accessibility verification.',
-    searchPlaceholder: 'Search destinations, districts, or experiences (e.g. Ella, Galle, Sigiriya)...',
+    searchPlaceholder: 'Search destinations or districts (e.g. Ella, Galle, Sigiriya)...',
     searchButton: 'Search',
     exploreCta: 'Explore Destinations',
     plannerCta: 'Open AI Trip Planner',
@@ -46,6 +46,8 @@ const en = {
     errorTitle: 'Unable to load live destinations',
     errorDescription:
       'We could not connect to the backend destination directory right now. Start the API server or retry below.',
+    networkErrorDetail:
+      'Backend server not reachable at the configured API endpoint. Ensure the Express server is running on port 5000.',
     retry: 'Try Again',
     districtFallback: 'Sri Lanka',
   },
