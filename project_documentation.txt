@@ -1,0 +1,301 @@
+================================================================================
+                    CEYLONACCESS (SERENDIBGO / CEYLONCOMPASS)
+                       PROJECT TECHNICAL DOCUMENTATION
+================================================================================
+Sector: Tourism & Hospitality
+Event: Hackathon Project Documentation
+Version: 1.0.0
+Date: 2026-11-28
+Repository: https://github.com/gayanslp/SerendibGo
+
+--------------------------------------------------------------------------------
+1. PROJECT TITLE & PROBLEM STATEMENT (ප්‍රශ්නය සහ විසඳුම)
+--------------------------------------------------------------------------------
+Project Title: CeylonAccess (SerendibGo / CeylonCompass)
+Tagline: AI-Powered Fair-Rate & Accessible Tourism Platform for Sri Lanka
+
+A. The Real Problem (සංචාරකයන් මුහුණ දෙන සැබෑ ගැටලු):
+   1. Lack of Reliable & Verified Accessibility Data:
+      International tourists with disabilities, seniors, and families with 
+      strollers struggle to find reliable information regarding wheelchair 
+      ramps, accessible washrooms, elevator availability, and terrain difficulty 
+      at Sri Lankan heritage sites and attractions.
+   2. Price Gouging & Overcharging (Tourist Scams):
+      Informal transportation providers (unmetered Tuk-Tuks and private taxis) 
+      frequently overcharge foreign travelers due to the absence of transparent, 
+      localized per-kilometer pricing standards in Sri Lankan Rupees (LKR).
+   3. Language & Communication Barriers:
+      Tourists cannot clearly communicate navigation directions, meter requests, 
+      or special accessibility needs to local Sinhala-speaking drivers.
+   4. Budget Planning Complexity:
+      Planning day-by-day travel across diverse provinces with realistic LKR 
+      breakdowns for transport, entry fees, and food is tedious and error-prone.
+
+B. The Solution (අපගේ පද්ධතියෙන් ලබාදෙන විසඳුම):
+   CeylonAccess is a full-stack, AI-driven accessible travel ecosystem that 
+   combines Google Gemini AI with a curated Sri Lanka Tourism Development 
+   Authority (SLTDA) verified database:
+   - Generates customized, day-by-day accessible itineraries adhering strictly 
+     to the traveler's LKR budget, mobility needs, and selected origin.
+   - Provides a built-in Anti-Scam Fare Checker calculating real-time fair rate 
+     ranges based on official distance benchmarks.
+   - Features 1-click Sinhala Driver Phrase Translation Cards to bridge language 
+     gaps instantly.
+   - Embeds 24/7 direct-dial emergency hotlines (1912 Tourist Police and 1990 
+     Suwa Seriya Free Ambulance) for maximum traveler safety.
+
+--------------------------------------------------------------------------------
+2. IMPLEMENTED FEATURES (හදලා තියෙන ප්‍රධාන පහසුකම්)
+--------------------------------------------------------------------------------
+[1] Verified Accessibility Directory (/destinations, /accessibility):
+    - Curated inventory of verified Sri Lankan destinations (Cultural Triangle, 
+      Central Highlands, Southern Coast, etc.).
+    - Granular accessibility auditing: Wheelchair access, step-free access, 
+      ramps, elevators, accessible toilets, accessible parking, and gentle-pace 
+      walking terrain.
+    - Official verification badges linked to SLTDA and certified municipal 
+      tourism standards.
+
+[2] AI Smart Route & Budget Planner (/trip-planner, /trip-planner/:id):
+    - Powered by Google Gemini AI with Retrieval-Augmented Generation (RAG) 
+      grounding to eliminate hallucinations.
+    - Tailors routes based on Origin, Number of Days, Travelers, LKR Budget, 
+      Interests, and Accessibility Requirements.
+    - Produces a comprehensive cost breakdown (Transport, Entry Fees, Food/Misc).
+    - Interactive Route Leaflet Map with numbered sequence markers (1, 2, 3...) 
+      and dashed transit polylines.
+    - Generates 1-click copyable Sinhala driver instruction phrases for every stop.
+    - Unique ID generation allowing travelers to save, share, or revisit plans.
+
+[3] Anti-Scam Fare Checker (/dashboard, POST /api/fare-check):
+    - Evaluates quoted Tuk-Tuk, Mini-Car, or Van prices against official rate 
+      benchmarks (LKR 100-130/km for Tuk-Tuks).
+    - Flags OVERCHARGED_ALERT when prices exceed fair thresholds (+15% tolerance).
+    - Generates a ready-to-use polite Sinhala negotiation phrase:
+      e.g., "මීටර් ගාණට යමුද? සාමාන්‍ය ගාණ රුපියල් 450ක් වගේ වෙන්නේ."
+
+[4] Emergency Survival Card (/assistant, GET /api/survival-card):
+    - Instant access to official 24/7 toll-free emergency hotlines:
+      * 1912 - Sri Lanka Tourist Police
+      * 1990 - Suwa Seriya Free National Ambulance Service
+      * 119  - Police Emergency
+      * 110  - Fire & Rescue Service
+    - Tri-lingual essential phrase cheat sheet (English, Sinhala, Tamil) with 
+      phonetic pronunciations for emergency assistance and navigation.
+
+[5] Trilingual Localization Engine:
+    - Complete localized UI switcher supporting English, Sinhala (සිංහල), 
+      and Tamil (தமிழ்).
+
+--------------------------------------------------------------------------------
+3. TECH STACK & ARCHITECTURE (තාක්ෂණය සහ පද්ධති ව්‍යුහය)
+--------------------------------------------------------------------------------
+A. Frontend Layer:
+   - Framework: React.js 19 with Vite 6 (Lightning-fast HMR and bundle build)
+   - Styling: Tailwind CSS v4 (Design tokens: ocean, sand, tropical, cinnamon)
+   - Icons: Lucide React (Accessible SVG icons)
+   - Mapping: Leaflet 1.9 & React-Leaflet 5 (OpenStreetMap tile rendering)
+   - Routing: React Router DOM v7
+   - HTTP Client: Axios with resilient response normalization wrappers
+   - Localization: Custom JSON dictionary-based multilingual provider (i18n)
+
+B. Backend Layer:
+   - Environment: Node.js (ES Modules syntax)
+   - Web Server: Express.js 5.x
+   - Pattern: MVC Architecture (Clean separation of Routes, Controllers, Data)
+   - Middleware: CORS, Dotenv, JSON Body Parser
+
+C. Data & AI Engine:
+   - Data Layer: Verified JSON data layer (`server/data/destinations.json`)
+   - AI Engine: Google Gemini API via `@google/generative-ai` SDK
+   - RAG Grounding: Destinations database injected directly into prompt context
+   - High-Availability Fallback: 4-second race timeout; automatically falls back 
+     to deterministic verified algorithmic planner if the AI API times out or 
+     hits rate limits, guaranteeing zero downtime.
+
+--------------------------------------------------------------------------------
+4. SETUP & RUN INSTRUCTIONS (Run කරන පියවර)
+--------------------------------------------------------------------------------
+Prerequisites:
+- Node.js (v18.0.0 or higher) installed
+- Git installed
+- Google Gemini API Key (obtained from https://aistudio.google.com/)
+
+Step 1: Clone the Repository
+  git clone https://github.com/gayanslp/SerendibGo.git
+  cd SerendibGo
+
+Step 2: Configure & Start the Backend Server
+  cd server
+  npm install
+  
+  # Create a .env file inside the /server directory:
+  PORT=5000
+  GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
+  GEMINI_MODEL=gemini-2.5-flash
+
+  # Start the backend server
+  npm run dev
+  # Output: Server running on http://localhost:5000
+
+Step 3: Configure & Start the Frontend Client
+  # Open a new terminal window and navigate to /Client
+  cd Client
+  npm install
+
+  # Create a .env file inside the /Client directory:
+  VITE_API_BASE_URL=http://localhost:5000/api
+
+  # Start the client development server
+  npm run dev
+  # Output: Local: http://localhost:5173
+
+Step 4: Verify Production Build
+  cd Client
+  npm run build
+  # Builds production-ready dist/ bundle with zero errors.
+
+--------------------------------------------------------------------------------
+5. API ENDPOINTS SUMMARY (BACKEND ROUTES)
+--------------------------------------------------------------------------------
+Base URL: http://localhost:5000/api
+
+1. GET /api/destinations
+   - Purpose: Retrieves all verified tourism destinations across Sri Lanka.
+   - Query Parameters:
+     * `accessibility` (e.g. wheelchair-friendly, senior-friendly)
+     * `category` (e.g. Heritage, Nature, Beach, Wildlife)
+     * `district` (e.g. Matale, Kandy, Galle, Colombo)
+     * `verified` (true/false)
+   - Response: JSON array of destination objects containing coordinates, entry 
+     fees, and facilities.
+
+2. POST /api/plan (also mounted at POST /api/itineraries/generate)
+   - Purpose: RAG-grounded AI Travel Planner.
+   - Request Body:
+     {
+       "origin": "Colombo",
+       "budgetLKR": 60000,
+       "days": 2,
+       "transportMode": "Private Car / Van",
+       "accessibilityNeed": "wheelchair-friendly",
+       "accessibilityRequirements": { "wheelchairAccess": true }
+     }
+   - Response: Full plan object containing `id`, `title`, `summary`, 
+     `estimatedTotalLKR`, `withinBudget` boolean, `fareBreakdown`, 
+     `itinerary` (stops array with coordinates, accessibility matches, and 
+     driver Sinhala phrases), and `emergencyInfo`.
+
+3. POST /api/fare-check
+   - Purpose: Anti-Scam Fair Fare evaluation for transport.
+   - Request Body:
+     {
+       "from": "Colombo Fort",
+       "to": "Mount Lavinia",
+       "distanceKm": 12,
+       "quotedFareLKR": 2500,
+       "vehicleType": "tuk-tuk"
+     }
+   - Response:
+     {
+       "route": "Colombo Fort to Mount Lavinia (12 km)",
+       "fairRangeLKR": { "min": 1200, "max": 1560 },
+       "status": "OVERCHARGED_ALERT",
+       "message": "Warning: LKR 2,500 is significantly above fair range...",
+       "sinhalaNegotiationPhrase": "මීටර් ගාණට යමුද? සාමාන්‍ය ගාණ රුපියල් 1,560ක් වගේ වෙන්නේ."
+     }
+
+4. GET /api/survival-card
+   - Purpose: Delivers tourist emergency hotlines and tri-lingual survival phrases.
+   - Response:
+     {
+       "emergencyHotlines": [
+         { "service": "Sri Lanka Tourist Police", "number": "1912" },
+         { "service": "Suwa Seriya Free Ambulance", "number": "1990" }
+       ],
+       "essentialPhrases": [
+         {
+           "english": "Please turn on the meter.",
+           "sinhala": "කරුණාකර මීටරය දාන්න.",
+           "tamil": "தயவுசெய்து மீட்டரை போடுங்கள்.",
+           "phonetic": "Karunakara meter-eka daanna."
+         }
+       ]
+     }
+
+--------------------------------------------------------------------------------
+6. INDIVIDUAL TEAM CONTRIBUTIONS (කණ්ඩායමේ කාර්යභාරය)
+--------------------------------------------------------------------------------
+1. Gayan Palansooriya (Backend Engineer & AI Architect):
+   - Designed and built the Express.js MVC backend architecture.
+   - Implemented RESTful API endpoints for destinations, itineraries, fare checks, 
+     and survival cards.
+   - Engineered the RAG-grounded prompt templates for Google Gemini AI with 
+     strict JSON output schemas.
+   - Implemented the 4-second race timeout mechanism paired with the deterministic 
+     offline fallback engine for 100% service uptime.
+   - Formulated the Anti-Scam fare calculation algorithms and Sinhala phrase 
+     generation logic.
+   - Managed Git branch workflows, Windows file alias conflict resolutions, and 
+     environment configurations.
+
+2. Surfa Fathi (Frontend Engineer & UI/UX Designer):
+   - Architected the modern React 19 single-page application using Vite.
+   - Designed responsive, accessible UI components utilizing Tailwind CSS v4 and 
+     bespoke color palettes (Ocean, Sand, Tropical, Cinnamon).
+   - Integrated Leaflet & React-Leaflet interactive maps with custom numbered 
+     pins, dynamic zoom bounds, and route polylines.
+   - Implemented client state management for forms, filters, and dynamic budget 
+     sliders.
+   - Integrated Axios service wrappers with the backend API endpoints.
+   - Built the tri-lingual localization dictionary provider (English, Sinhala, Tamil).
+
+--------------------------------------------------------------------------------
+7. AI TOOLS & EXTERNAL APIS USED
+--------------------------------------------------------------------------------
+1. Google Gemini API (`@google/generative-ai` SDK):
+   - Integrated directly inside the backend server (`server/controllers/tourismController.js`).
+   - Models utilized: `gemini-2.5-flash` and `gemini-1.5-flash`.
+   - Used for zero-shot and few-shot grounded itinerary generation, calculating 
+     realistic LKR route expenses, and generating contextual Sinhala driver phrases.
+2. OpenStreetMap & Leaflet:
+   - Open-source mapping tiles used for rendering interactive Sri Lanka maps 
+     without prohibitive proprietary API costs.
+3. AI Coding Assistants (Google Antigravity & Copilot):
+   - Leveraged during development for rapid code scaffolding, debugging Windows 
+     Git alias casing issues, schema normalization between client and server, 
+     and automated build testing.
+
+--------------------------------------------------------------------------------
+8. KNOWN LIMITATIONS & FUTURE SCOPE (දැනට තියෙන සීමාවන් සහ ඉදිරි සැලසුම්)
+--------------------------------------------------------------------------------
+A. Known Limitations (දැනට පවතින සීමාවන්):
+   1. Static JSON Data Layer:
+      Currently, verified destination and service data resides in a local JSON file 
+      (`destinations.json`). Adding new places requires manual file updates.
+   2. Static Distance Estimation:
+      Inter-city transit durations and distances are calculated based on verified 
+      regional benchmarks rather than live traffic telemetry.
+   3. Lack of Real-Time Public Transit Feeds:
+      Sri Lanka Railways and SLTB buses currently lack public real-time GPS 
+      tracking APIs; transit steps rely on static timetable schedules.
+
+B. Future Scope (ඉදිරි සැලසුම්):
+   1. Cloud Database Integration (MongoDB Atlas):
+      Migrate from the local JSON file to a cloud-hosted MongoDB Atlas cluster 
+      with automated SLTDA administrative CRUD portals.
+   2. Google Maps Distance Matrix & Live Traffic:
+      Integrate live traffic and distance matrix APIs for real-time traffic-adjusted 
+      travel timing and toll estimations.
+   3. Progressive Web App (PWA) Offline Caching:
+      Convert the frontend into an installable PWA with Service Workers and 
+      IndexedDB storage, allowing complete offline itinerary and map viewing 
+      even in remote areas with zero cellular reception.
+   4. Community Verification Crowdsourcing:
+      Enable verified tourists and locals to submit photo-verified reviews of 
+      wheelchair ramps and accessible facilities with an administrative approval 
+      workflow.
+
+================================================================================
+                           END OF DOCUMENTATION
+================================================================================
