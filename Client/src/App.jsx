@@ -2,6 +2,9 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import MainLayout from './components/layout/MainLayout';
 import { AppProvider } from './context/AppContext';
 import { LanguageProvider } from './context/LanguageContext';
+import DashboardPage from './pages/DashboardPage';
+import DestinationDetailsPage from './pages/DestinationDetailsPage';
+import DestinationExplorerPage from './pages/DestinationExplorerPage';
 import LandingPage from './pages/LandingPage';
 import ModulePlaceholderPage from './pages/ModulePlaceholderPage';
 
@@ -13,33 +16,9 @@ export default function App() {
           <Routes>
             <Route element={<MainLayout />}>
               <Route path="/" element={<LandingPage />} />
-              <Route
-                path="/dashboard"
-                element={
-                  <ModulePlaceholderPage
-                    titleKey="nav.dashboard"
-                    phaseLabel="Phase 2 — Tourism Dashboard"
-                  />
-                }
-              />
-              <Route
-                path="/destinations"
-                element={
-                  <ModulePlaceholderPage
-                    titleKey="nav.destinations"
-                    phaseLabel="Phase 2 — Destination Explorer"
-                  />
-                }
-              />
-              <Route
-                path="/destinations/:id"
-                element={
-                  <ModulePlaceholderPage
-                    titleKey="nav.destinations"
-                    phaseLabel="Phase 2 — Destination Details"
-                  />
-                }
-              />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/destinations" element={<DestinationExplorerPage />} />
+              <Route path="/destinations/:id" element={<DestinationDetailsPage />} />
               <Route
                 path="/trip-planner"
                 element={
