@@ -29,12 +29,20 @@ export function extractAccessibilityInfo(destination = null, dedicatedAccessibil
     ? { ...embedded, ...dedicatedAccessibility }
     : { ...embedded };
 
-  const wheelchairAccess = parseTriStateBoolean(
-    source.wheelchair_access ??
-      source.wheelchairAccess ??
-      destination?.wheelchair_access ??
-      destination?.wheelchairAccess
-  );
+  const accessArray = Array.isArray(destination?.accessibility)
+    ? destination.accessibility.map((item) => String(item).toLowerCase())
+    : [];
+
+  const wheelchairAccess =
+    parseTriStateBoolean(
+      source.wheelchair_access ??
+        source.wheelchairAccess ??
+        destination?.wheelchair_access ??
+        destination?.wheelchairAccess
+    ) ??
+    (accessArray.includes('wheelchair-friendly') || accessArray.includes('wheelchair')
+      ? true
+      : null);
 
   const accessibleToilets = parseTriStateBoolean(
     source.accessible_toilets ??
@@ -113,6 +121,13 @@ export function extractAccessibilityInfo(destination = null, dedicatedAccessibil
     destination?.accessibility_notes ??
     null;
 
+  const facilityDetails =
+    destination?.facilities &&
+    typeof destination.facilities === 'object' &&
+    !Array.isArray(destination.facilities)
+      ? destination.facilities
+      : null;
+
   return {
     wheelchairAccess,
     accessibleToilets,
@@ -124,6 +139,7 @@ export function extractAccessibilityInfo(destination = null, dedicatedAccessibil
     verificationSource,
     verifiedAt,
     notes,
+    facilityDetails,
   };
 }
 
