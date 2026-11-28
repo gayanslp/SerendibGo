@@ -10,6 +10,7 @@ export default function DestinationCard({ destination }) {
   const name = destination.name || destination.title || 'Destination';
   const district =
     destination.district ||
+    destination.region ||
     destination.province ||
     destination.location ||
     t('popular.districtFallback');
