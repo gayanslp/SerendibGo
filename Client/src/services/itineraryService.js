@@ -13,11 +13,25 @@ function derivePrimaryAccessibilityNeed(requirements = {}) {
   return 'all';
 }
 
+function extractItineraryData(data) {
+  if (!data) return null;
+  // If data wraps an itinerary in data.data as an object (and not an array)
+  if (data.data && typeof data.data === 'object' && !Array.isArray(data.data)) {
+    return data.data;
+  }
+  // If data.itinerary is an object (and not an array), unwrap it
+  if (data.itinerary && typeof data.itinerary === 'object' && !Array.isArray(data.itinerary)) {
+    return data.itinerary;
+  }
+  // Otherwise data is the full response object
+  return data;
+}
+
 export const itineraryService = {
   async generateItinerary(payload) {
     try {
       const response = await api.post('/itineraries/generate', payload);
-      return response.data?.itinerary || response.data?.data || response.data;
+      return extractItineraryData(response.data);
     } catch (error) {
       // Support Express backend mounted at POST /api/plan when /api/itineraries/generate is not yet registered
       if (error?.status === 404) {
@@ -36,7 +50,7 @@ export const itineraryService = {
           language: payload.preferredLanguage || 'en',
         };
         const fallbackResponse = await api.post('/plan', planPayload);
-        return fallbackResponse.data?.data || fallbackResponse.data;
+        return extractItineraryData(fallbackResponse.data);
       }
       throw error;
     }
@@ -44,6 +58,6 @@ export const itineraryService = {
 
   async getItineraryById(id) {
     const response = await api.get(`/itineraries/${encodeURIComponent(id)}`);
-    return response.data?.itinerary || response.data?.data || response.data;
+    return extractItineraryData(response.data);
   },
 };

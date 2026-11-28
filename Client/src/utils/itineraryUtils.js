@@ -78,10 +78,22 @@ export function validateTripPlannerForm(values, t) {
  * `/api/plan` responses into a unified display shape without inventing data.
  */
 export function normalizeItineraryResponse(raw) {
-  if (!raw || typeof raw !== 'object') return null;
+  if (!raw) return null;
 
-  const id = raw.id ?? raw.itinerary_id ?? null;
-  const title = raw.title || raw.name || null;
+  // Resilient handling if raw is directly an array of days or stops
+  if (Array.isArray(raw)) {
+    raw = {
+      id: `itin-${Date.now()}`,
+      title: 'Sri Lanka Travel Plan',
+      days: raw,
+      itinerary: raw,
+    };
+  } else if (typeof raw !== 'object') {
+    return null;
+  }
+
+  const id = raw.id ?? raw.itinerary_id ?? `itin-${Date.now()}`;
+  const title = raw.title || raw.name || 'Sri Lanka Tour Plan';
   const summary = raw.summary || raw.overview || null;
   const aiExplanation =
     raw.ai_explanation ||
