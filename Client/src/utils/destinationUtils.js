@@ -29,11 +29,16 @@ export function extractAccessibilityInfo(destination = null, dedicatedAccessibil
     ? { ...embedded, ...dedicatedAccessibility }
     : { ...embedded };
 
+  const hasWheelchairInArray = Array.isArray(destination?.accessibility)
+    ? destination.accessibility.includes('wheelchair-friendly')
+    : null;
+
   const wheelchairAccess = parseTriStateBoolean(
     source.wheelchair_access ??
       source.wheelchairAccess ??
       destination?.wheelchair_access ??
-      destination?.wheelchairAccess
+      destination?.wheelchairAccess ??
+      hasWheelchairInArray
   );
 
   const accessibleToilets = parseTriStateBoolean(

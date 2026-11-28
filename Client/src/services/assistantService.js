@@ -7,6 +7,16 @@ export const assistantService = {
       language,
       conversationHistory,
     });
-    return response.data?.data || response.data;
+    return response.data?.reply || response.data?.message || response.data;
+  },
+
+  async getSurvivalCard() {
+    const response = await api.get('/survival-card');
+    return response.data;
+  },
+
+  async checkFairFare(payload) {
+    const response = await api.post('/fare-check', payload);
+    return response.data;
   },
 };

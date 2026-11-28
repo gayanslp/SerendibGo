@@ -2,8 +2,8 @@ import api from './api';
 
 export const itineraryService = {
   async generateItinerary(payload) {
-    const response = await api.post('/itineraries/generate', payload);
-    return response.data?.itinerary || response.data?.data || response.data;
+    const response = await api.post('/plan', payload);
+    return response.data;
   },
 
   async getItineraryById(id) {
