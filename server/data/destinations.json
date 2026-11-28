@@ -1,0 +1,132 @@
+[
+  {
+    "id": "deegawapi",
+    "name": "Deegawapi Raja Maha Vihara",
+    "region": "Ampara",
+    "accessibility": ["wheelchair-friendly", "senior-friendly", "family"],
+    "facilities": {
+      "washrooms": "Accessible washrooms near main entrance",
+      "parking": "Flat paved parking close to stupa",
+      "firstAid": "Available at temple office",
+      "steps": "Minimal flat ramps available"
+    },
+    "localServices": [
+      { "type": "Registered Guide", "name": "Ampara Heritage Guides", "contact": "063-2222100", "verified": true },
+      { "type": "Tuk-Tuk Stand", "name": "Deegawapi Junction Stand", "fairRatePerKm": 110 }
+    ],
+    "entryFeeLKR": 0
+  },
+  {
+    "id": "oluvil-lighthouse",
+    "name": "Oluvil Lighthouse & Beach",
+    "region": "Ampara",
+    "accessibility": ["senior-friendly", "family"],
+    "facilities": {
+      "washrooms": "Limited nearby",
+      "parking": "Roadside flat access",
+      "firstAid": "Oluvil Base Hospital (2 km)",
+      "steps": "Flat coastal path (Sand unsuitable for wheelchairs)"
+    },
+    "localServices": [
+      { "type": "Local Transport", "name": "Oluvil Junction Three-Wheelers", "fairRatePerKm": 110 }
+    ],
+    "entryFeeLKR": 0
+  },
+  {
+    "id": "udawalawe",
+    "name": "Udawalawe National Park Safari",
+    "region": "Sabaragamuwa",
+    "accessibility": ["wheelchair-friendly", "senior-friendly", "family"],
+    "facilities": {
+      "washrooms": "Accessible washrooms at park entrance",
+      "parking": "Dedicated safari jeep boarding bay",
+      "firstAid": "Park HQ Medical Unit",
+      "steps": "No walking required (Jeep-based tour)"
+    },
+    "localServices": [
+      { "type": "Safari Jeep Service", "name": "Udawalawe Safari Co-op", "contact": "047-2233292", "verified": true },
+      { "type": "Elephant Transit Home", "name": "ETH Wheelchair Viewing Platform", "contact": "047-2233400", "verified": true }
+    ],
+    "entryFeeLKR": 4500
+  },
+  {
+    "id": "galle-fort",
+    "name": "Galle Dutch Fort",
+    "region": "Southern",
+    "accessibility": ["wheelchair-friendly", "senior-friendly", "family"],
+    "facilities": {
+      "washrooms": "Public accessible restrooms near Pedlar Street",
+      "parking": "Flat drop-off zones inside Fort gates",
+      "firstAid": "Karapitiya Teaching Hospital (4 km)",
+      "steps": "Paved flat streets (Ramparts have uneven grass/steps)"
+    },
+    "localServices": [
+      { "type": "Verified Guide", "name": "Galle Heritage Walkers", "contact": "091-2234510", "verified": true }
+    ],
+    "entryFeeLKR": 0
+  },
+  {
+    "id": "kandy-peradeniya",
+    "name": "Royal Botanic Gardens, Peradeniya",
+    "region": "Central",
+    "accessibility": ["wheelchair-friendly", "senior-friendly", "family"],
+    "facilities": {
+      "washrooms": "Wheelchair-accessible washrooms near main gate & cafeteria",
+      "parking": "Dedicated accessible parking near entrance",
+      "firstAid": "Garden First-Aid Post & Peradeniya Hospital (1 km)",
+      "steps": "Wide paved pathways & electric golf cart rental available"
+    },
+    "localServices": [
+      { "type": "Mobility Rental", "name": "Garden Electric Cart & Wheelchair Desk", "contact": "081-2388088", "verified": true }
+    ],
+    "entryFeeLKR": 3000
+  },
+  {
+    "id": "ella-nine-arches",
+    "name": "Nine Arches Bridge & Demodara Viewpoint",
+    "region": "Uva",
+    "accessibility": ["family"],
+    "facilities": {
+      "washrooms": "Available at nearby cafes",
+      "parking": "Tuk-tuk drop-off point 300m from bridge",
+      "firstAid": "Ella Divisional Hospital (3 km)",
+      "steps": "Steep forest footpath & uneven railway tracks (Not wheelchair/senior friendly)"
+    },
+    "localServices": [
+      { "type": "Tuk-Tuk Stand", "name": "Ella Station Registered Tuk-Tuks", "fairRatePerKm": 130 }
+    ],
+    "entryFeeLKR": 0
+  },
+  {
+    "id": "sigiriya-museum",
+    "name": "Sigiriya Museum & Lower Water Gardens",
+    "region": "Central",
+    "accessibility": ["wheelchair-friendly", "senior-friendly", "family"],
+    "facilities": {
+      "washrooms": "Accessible restrooms at museum complex",
+      "parking": "Flat paved tourist bus/car park",
+      "firstAid": "Sigiriya Archaeological First-Aid Post",
+      "steps": "Museum & lower gardens have flat paths (Summit climb is 1,200+ steep steps)"
+    },
+    "localServices": [
+      { "type": "Registered Guide", "name": "Central Cultural Fund Guides", "contact": "066-2286862", "verified": true }
+    ],
+    "entryFeeLKR": 5500
+  },
+  {
+    "id": "trinco-nilaveli",
+    "name": "Nilaveli Beach & Koneswaram Viewpoint",
+    "region": "Eastern",
+    "accessibility": ["senior-friendly", "family"],
+    "facilities": {
+      "washrooms": "Available at Nilaveli beach park",
+      "parking": "Paved parking near beach access",
+      "firstAid": "Trincomalee General Hospital (12 km)",
+      "steps": "Gentle slope to beach; Koneswaram road accessible by vehicle up to temple gate"
+    },
+    "localServices": [
+      { "type": "Boat Service", "name": "Nilaveli Registered Boat Operators", "contact": "026-2232000", "verified": true }
+    ],
+    "entryFeeLKR": 0
+  }
+]
