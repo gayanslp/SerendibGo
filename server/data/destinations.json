@@ -1,132 +1,415 @@
 [
   {
-    "id": "deegawapi",
-    "name": "Deegawapi Raja Maha Vihara",
-    "region": "Ampara",
-    "accessibility": ["wheelchair-friendly", "senior-friendly", "family"],
+    "id": "sigiriya-museum",
+    "name": "Sigiriya Museum & Lower Water Gardens",
+    "region": "Central",
+    "district": "Matale",
+    "category": "Heritage",
+    "short_description": "Ancient rock fortress museum and landscaped royal water gardens with paved accessible grounds.",
+    "description": "Sigiriya's UNESCO World Heritage complex features an exemplary archaeological museum with flat, step-free access and ramps throughout the exhibitions. The lower royal water gardens feature flat paved stone pathways that allow wheelchair and senior visitors to appreciate the breathtaking vista of the Lion Rock.",
+    "image_url": "https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=1200&q=80",
+    "latitude": 7.957,
+    "longitude": 80.7603,
+    "accessibility": [
+      "wheelchair-friendly",
+      "senior-friendly",
+      "family"
+    ],
+    "wheelchair_access": true,
+    "accessible_toilets": true,
+    "ramps_or_elevators": true,
+    "accessible_parking": true,
+    "verification_status": "verified",
+    "verification_source": "Central Cultural Fund & CeylonCompass Field Audit",
+    "verified_at": "2026",
+    "accessibility_notes": "Museum interior has smooth level flooring and wheelchair ramps. The water gardens are flat with packed gravel paths. Note that climbing the 1,200 steep metal steps to the summit is not accessible.",
     "facilities": {
-      "washrooms": "Accessible washrooms near main entrance",
-      "parking": "Flat paved parking close to stupa",
-      "firstAid": "Available at temple office",
-      "steps": "Minimal flat ramps available"
+      "washrooms": "Accessible restrooms at museum complex with wide doors and grab rails",
+      "parking": "Flat paved tourist bus and car parking 50m from visitor ticket counter",
+      "firstAid": "Sigiriya Archaeological First-Aid Post on site",
+      "steps": "Museum & lower gardens have flat paths; summit climb has steep metal stairs"
     },
     "localServices": [
-      { "type": "Registered Guide", "name": "Ampara Heritage Guides", "contact": "063-2222100", "verified": true },
-      { "type": "Tuk-Tuk Stand", "name": "Deegawapi Junction Stand", "fairRatePerKm": 110 }
+      {
+        "id": "srv-sig-1",
+        "type": "Registered Guide",
+        "name": "Central Cultural Fund Licensed Guides",
+        "contact": "066-2286862",
+        "verified": true,
+        "district": "Matale"
+      },
+      {
+        "id": "srv-sig-2",
+        "type": "Tuk-Tuk Stand",
+        "name": "Sigiriya Junction Metered Three-Wheelers",
+        "fairRatePerKm": 110,
+        "verified": true,
+        "district": "Matale"
+      }
     ],
-    "entryFeeLKR": 0
-  },
-  {
-    "id": "oluvil-lighthouse",
-    "name": "Oluvil Lighthouse & Beach",
-    "region": "Ampara",
-    "accessibility": ["senior-friendly", "family"],
-    "facilities": {
-      "washrooms": "Limited nearby",
-      "parking": "Roadside flat access",
-      "firstAid": "Oluvil Base Hospital (2 km)",
-      "steps": "Flat coastal path (Sand unsuitable for wheelchairs)"
-    },
-    "localServices": [
-      { "type": "Local Transport", "name": "Oluvil Junction Three-Wheelers", "fairRatePerKm": 110 }
-    ],
-    "entryFeeLKR": 0
-  },
-  {
-    "id": "udawalawe",
-    "name": "Udawalawe National Park Safari",
-    "region": "Sabaragamuwa",
-    "accessibility": ["wheelchair-friendly", "senior-friendly", "family"],
-    "facilities": {
-      "washrooms": "Accessible washrooms at park entrance",
-      "parking": "Dedicated safari jeep boarding bay",
-      "firstAid": "Park HQ Medical Unit",
-      "steps": "No walking required (Jeep-based tour)"
-    },
-    "localServices": [
-      { "type": "Safari Jeep Service", "name": "Udawalawe Safari Co-op", "contact": "047-2233292", "verified": true },
-      { "type": "Elephant Transit Home", "name": "ETH Wheelchair Viewing Platform", "contact": "047-2233400", "verified": true }
-    ],
-    "entryFeeLKR": 4500
+    "budget_level": "Moderate",
+    "estimated_cost": 5500,
+    "entryFeeLKR": 5500,
+    "best_time_to_visit": "December to April (Early mornings or late afternoons)",
+    "opening_hours": "07:00 AM – 05:30 PM daily"
   },
   {
     "id": "galle-fort",
     "name": "Galle Dutch Fort",
     "region": "Southern",
-    "accessibility": ["wheelchair-friendly", "senior-friendly", "family"],
+    "district": "Galle",
+    "category": "Heritage",
+    "short_description": "Historic 17th-century ocean fortress with charming pedestrian cobblestone streets and ocean breezes.",
+    "description": "Built by the Portuguese and extensively fortified by the Dutch in the 1600s, Galle Fort is an inhabited living UNESCO world heritage citadel. Its flat historic streets, Pedlar Street boutiques, and Church Street colonnades offer easy walking and wheelchair mobility.",
+    "image_url": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+    "latitude": 6.03,
+    "longitude": 80.217,
+    "accessibility": [
+      "wheelchair-friendly",
+      "senior-friendly",
+      "family"
+    ],
+    "wheelchair_access": true,
+    "accessible_toilets": true,
+    "ramps_or_elevators": true,
+    "accessible_parking": true,
+    "verification_status": "verified",
+    "verification_source": "Southern Province Tourism Bureau & Galle Heritage Trust",
+    "verified_at": "2026",
+    "accessibility_notes": "Main streets within the fort are asphalt and flat paving stones with smooth drop-offs. The outer coastal ramparts have grass mounds with uneven stone stairs in places.",
     "facilities": {
-      "washrooms": "Public accessible restrooms near Pedlar Street",
-      "parking": "Flat drop-off zones inside Fort gates",
-      "firstAid": "Karapitiya Teaching Hospital (4 km)",
-      "steps": "Paved flat streets (Ramparts have uneven grass/steps)"
+      "washrooms": "Public accessible restrooms located near Pedlar Street and Maritime Museum",
+      "parking": "Designated flat drop-off zones directly inside Main Fort Gates",
+      "firstAid": "Karapitiya Teaching Hospital located 4 km from Fort gate",
+      "steps": "Streets are flat and accessible; stone stairs lead up to outer ramparts"
     },
     "localServices": [
-      { "type": "Verified Guide", "name": "Galle Heritage Walkers", "contact": "091-2234510", "verified": true }
+      {
+        "id": "srv-gal-1",
+        "type": "Verified Guide",
+        "name": "Galle Heritage Walking Guides",
+        "contact": "091-2234510",
+        "verified": true,
+        "district": "Galle"
+      },
+      {
+        "id": "srv-gal-2",
+        "type": "Tuk-Tuk Stand",
+        "name": "Galle Railway Station Metered Tuk Stand",
+        "fairRatePerKm": 110,
+        "verified": true,
+        "district": "Galle"
+      }
     ],
-    "entryFeeLKR": 0
+    "budget_level": "Budget",
+    "estimated_cost": 0,
+    "entryFeeLKR": 0,
+    "best_time_to_visit": "November to April (Sunset hours 04:30 PM - 06:30 PM)",
+    "opening_hours": "Open 24 hours (Museums: 09:00 AM – 05:00 PM)"
   },
   {
     "id": "kandy-peradeniya",
     "name": "Royal Botanic Gardens, Peradeniya",
     "region": "Central",
-    "accessibility": ["wheelchair-friendly", "senior-friendly", "family"],
+    "district": "Kandy",
+    "category": "Cultural",
+    "short_description": "Vast 147-acre botanical paradise with paved tree-lined avenues and electric cart mobility tours.",
+    "description": "Renowned for its world-famous Orchid House, giant Javan fig tree, and royal palm avenues, Peradeniya Gardens boasts over 4,000 species of flora. The entire grounds are crisscrossed by wide, smooth asphalt avenues, offering golf-cart rentals and complimentary wheelchairs at the gate.",
+    "image_url": "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1200&q=80",
+    "latitude": 7.2715,
+    "longitude": 80.5968,
+    "accessibility": [
+      "wheelchair-friendly",
+      "senior-friendly",
+      "family"
+    ],
+    "wheelchair_access": true,
+    "accessible_toilets": true,
+    "ramps_or_elevators": true,
+    "accessible_parking": true,
+    "verification_status": "verified",
+    "verification_source": "Department of National Botanic Gardens & CeylonCompass Audit",
+    "verified_at": "2026",
+    "accessibility_notes": "One of Sri Lanka's most accessible attractions. Paved roads throughout. Electric carts can be rented by the hour for visitors with reduced mobility.",
     "facilities": {
-      "washrooms": "Wheelchair-accessible washrooms near main gate & cafeteria",
-      "parking": "Dedicated accessible parking near entrance",
-      "firstAid": "Garden First-Aid Post & Peradeniya Hospital (1 km)",
-      "steps": "Wide paved pathways & electric golf cart rental available"
+      "washrooms": "Wheelchair-accessible washrooms near main gate and central cafeteria",
+      "parking": "Dedicated accessible parking bays 30m from the ticket turnstiles",
+      "firstAid": "Garden First-Aid Post on site & Peradeniya Teaching Hospital (1 km)",
+      "steps": "Wide paved pathways with zero steps; electric cart rental available"
     },
     "localServices": [
-      { "type": "Mobility Rental", "name": "Garden Electric Cart & Wheelchair Desk", "contact": "081-2388088", "verified": true }
+      {
+        "id": "srv-knd-1",
+        "type": "Mobility Rental",
+        "name": "Peradeniya Electric Cart & Wheelchair Desk",
+        "contact": "081-2388088",
+        "verified": true,
+        "district": "Kandy"
+      },
+      {
+        "id": "srv-knd-2",
+        "type": "Registered Guide",
+        "name": "Botanical Heritage Nature Guides",
+        "contact": "081-2388234",
+        "verified": true,
+        "district": "Kandy"
+      }
     ],
-    "entryFeeLKR": 3000
+    "budget_level": "Moderate",
+    "estimated_cost": 3000,
+    "entryFeeLKR": 3000,
+    "best_time_to_visit": "Year-round, especially morning hours from 08:00 AM to 11:30 AM",
+    "opening_hours": "07:30 AM – 06:00 PM daily"
+  },
+  {
+    "id": "udawalawe",
+    "name": "Udawalawe National Park Safari",
+    "region": "Sabaragamuwa",
+    "district": "Ratnapura",
+    "category": "Wildlife",
+    "short_description": "Thriving elephant sanctuary and scenic reservoir safari traversed completely in open 4x4 vehicles.",
+    "description": "Udawalawe is Sri Lanka's premier destination to observe wild Asian elephants in their natural savanna and reservoir habitat. Because the safari experience is conducted entirely aboard 4WD jeeps, it provides effortless wildlife viewing without physical exertion or walking.",
+    "image_url": "https://images.unsplash.com/photo-1564760055775-d63b17a55c44?auto=format&fit=crop&w=1200&q=80",
+    "latitude": 6.4746,
+    "longitude": 80.8987,
+    "accessibility": [
+      "wheelchair-friendly",
+      "senior-friendly",
+      "family"
+    ],
+    "wheelchair_access": true,
+    "accessible_toilets": true,
+    "ramps_or_elevators": true,
+    "accessible_parking": true,
+    "verification_status": "verified",
+    "verification_source": "Department of Wildlife Conservation & Sabaragamuwa Tourism",
+    "verified_at": "2026",
+    "accessibility_notes": "Park entrance and Elephant Transit Home (ETH) feature flat ramps and wheelchair viewing platforms. Safari jeeps have sturdy steps and handrails for boarding.",
+    "facilities": {
+      "washrooms": "Accessible washrooms at park entrance ticket complex",
+      "parking": "Dedicated safari jeep boarding bay with flat curb level",
+      "firstAid": "Park HQ Medical Unit & Embilipitiya Base Hospital (18 km)",
+      "steps": "No walking required inside the reserve (100% jeep-based tour)"
+    },
+    "localServices": [
+      {
+        "id": "srv-uda-1",
+        "type": "Safari Jeep Service",
+        "name": "Udawalawe Safari Jeep Co-operative",
+        "contact": "047-2233292",
+        "verified": true,
+        "district": "Ratnapura"
+      },
+      {
+        "id": "srv-uda-2",
+        "type": "Elephant Transit Home",
+        "name": "ETH Wheelchair Viewing Platform Desk",
+        "contact": "047-2233400",
+        "verified": true,
+        "district": "Ratnapura"
+      }
+    ],
+    "budget_level": "Moderate",
+    "estimated_cost": 4500,
+    "entryFeeLKR": 4500,
+    "best_time_to_visit": "October to April (Early morning 06:00 AM or late afternoon 03:00 PM)",
+    "opening_hours": "06:00 AM – 06:00 PM daily"
   },
   {
     "id": "ella-nine-arches",
     "name": "Nine Arches Bridge & Demodara Viewpoint",
     "region": "Uva",
-    "accessibility": ["family"],
+    "district": "Badulla",
+    "category": "Hill Country",
+    "short_description": "Iconic colonial stone viaduct framed by emerald tea plantations and mist-covered mountain valleys.",
+    "description": "Spanning lush tropical tea estates in Ella, the Nine Arches Viaduct is an engineering marvel built entirely of solid brick, stone, and cement without steel. While the direct railway track walk requires care, road viewpoints allow visitors to marvel at the passing scenic trains comfortably.",
+    "image_url": "https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=1200&q=80",
+    "latitude": 6.8768,
+    "longitude": 81.0608,
+    "accessibility": [
+      "family"
+    ],
+    "wheelchair_access": false,
+    "accessible_toilets": false,
+    "ramps_or_elevators": false,
+    "accessible_parking": false,
+    "verification_status": "partially_verified",
+    "verification_source": "Uva Tourism Development Board",
+    "verified_at": "2026",
+    "accessibility_notes": "Steep unpaved jungle footpath with exposed roots. Unsuitable for wheelchairs and seniors with walking difficulties. Upper cafe viewpoints accessible via registered three-wheelers.",
     "facilities": {
-      "washrooms": "Available at nearby cafes",
-      "parking": "Tuk-tuk drop-off point 300m from bridge",
+      "washrooms": "Available at private hillside tea cafes near viewpoint",
+      "parking": "Tuk-tuk drop-off point 300m along the top trail",
       "firstAid": "Ella Divisional Hospital (3 km)",
-      "steps": "Steep forest footpath & uneven railway tracks (Not wheelchair/senior friendly)"
+      "steps": "Steep uneven forest path & railway ballast stones (not wheelchair friendly)"
     },
     "localServices": [
-      { "type": "Tuk-Tuk Stand", "name": "Ella Station Registered Tuk-Tuks", "fairRatePerKm": 130 }
+      {
+        "id": "srv-ell-1",
+        "type": "Tuk-Tuk Stand",
+        "name": "Ella Railway Station Registered Tuk-Tuks",
+        "contact": "057-2228500",
+        "fairRatePerKm": 130,
+        "verified": true,
+        "district": "Badulla"
+      }
     ],
-    "entryFeeLKR": 0
-  },
-  {
-    "id": "sigiriya-museum",
-    "name": "Sigiriya Museum & Lower Water Gardens",
-    "region": "Central",
-    "accessibility": ["wheelchair-friendly", "senior-friendly", "family"],
-    "facilities": {
-      "washrooms": "Accessible restrooms at museum complex",
-      "parking": "Flat paved tourist bus/car park",
-      "firstAid": "Sigiriya Archaeological First-Aid Post",
-      "steps": "Museum & lower gardens have flat paths (Summit climb is 1,200+ steep steps)"
-    },
-    "localServices": [
-      { "type": "Registered Guide", "name": "Central Cultural Fund Guides", "contact": "066-2286862", "verified": true }
-    ],
-    "entryFeeLKR": 5500
+    "budget_level": "Budget",
+    "estimated_cost": 0,
+    "entryFeeLKR": 0,
+    "best_time_to_visit": "Year-round (Best when scenic passenger trains cross: 09:30 AM, 11:45 AM, 03:30 PM)",
+    "opening_hours": "Open 24 hours"
   },
   {
     "id": "trinco-nilaveli",
     "name": "Nilaveli Beach & Koneswaram Viewpoint",
     "region": "Eastern",
-    "accessibility": ["senior-friendly", "family"],
+    "district": "Trincomalee",
+    "category": "Beach",
+    "short_description": "Pristine white sand eastern shoreline and dramatic cliffside ocean sanctuary at Swami Rock.",
+    "description": "Nilaveli Beach offers tranquil turquoise waters, shallow coral reefs, and calm surf along the eastern seaboard. Nearby, Koneswaram Kovil perches dramatically atop Swami Rock cliff overlooking Trincomalee's natural deep-water harbor, with paved vehicle access directly to the temple precinct.",
+    "image_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    "latitude": 8.6833,
+    "longitude": 81.2,
+    "accessibility": [
+      "senior-friendly",
+      "family"
+    ],
+    "wheelchair_access": false,
+    "accessible_toilets": true,
+    "ramps_or_elevators": true,
+    "accessible_parking": true,
+    "verification_status": "partially_verified",
+    "verification_source": "Eastern Province Tourism Bureau",
+    "verified_at": "2026",
+    "accessibility_notes": "Nilaveli Beach Park has paved car parking and flat restaurant decking. The sand itself is soft and challenging for standard wheelchairs. Koneswaram Temple has vehicle drop-off and gentle paved ramps.",
     "facilities": {
-      "washrooms": "Available at Nilaveli beach park",
-      "parking": "Paved parking near beach access",
+      "washrooms": "Available at Nilaveli Beach Park and coastal resort boardwalks",
+      "parking": "Paved tourist parking near main beach park entrance",
       "firstAid": "Trincomalee General Hospital (12 km)",
-      "steps": "Gentle slope to beach; Koneswaram road accessible by vehicle up to temple gate"
+      "steps": "Gentle paved access to temple gate; beach has soft sand"
     },
     "localServices": [
-      { "type": "Boat Service", "name": "Nilaveli Registered Boat Operators", "contact": "026-2232000", "verified": true }
+      {
+        "id": "srv-tri-1",
+        "type": "Boat Service",
+        "name": "Nilaveli Registered Pigeon Island Boat Operators",
+        "contact": "026-2232000",
+        "verified": true,
+        "district": "Trincomalee"
+      },
+      {
+        "id": "srv-tri-2",
+        "type": "Tuk-Tuk Stand",
+        "name": "Nilaveli Junction Three-Wheelers",
+        "fairRatePerKm": 115,
+        "verified": true,
+        "district": "Trincomalee"
+      }
     ],
-    "entryFeeLKR": 0
+    "budget_level": "Budget",
+    "estimated_cost": 0,
+    "entryFeeLKR": 0,
+    "best_time_to_visit": "May to October (Calm seas and sunny weather)",
+    "opening_hours": "Beach open 24 hours (Temple: 06:00 AM – 06:30 PM)"
+  },
+  {
+    "id": "deegawapi",
+    "name": "Deegawapi Raja Maha Vihara",
+    "region": "Eastern",
+    "district": "Ampara",
+    "category": "Heritage",
+    "short_description": "Revered Solosmasthana sacred stupa site surrounded by tranquil eastern dry-zone plains.",
+    "description": "One of Sri Lanka's 16 sacred Buddhist Solosmasthana pilgrimage sites, Deegawapi is an ancient stupa founded in the 3rd century BCE by King Saddhatissa. The wide temple precincts feature spacious flat ground, minimal stair barriers, and flat paved parking near the pilgrim rest halls.",
+    "image_url": "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=1200&q=80",
+    "latitude": 7.2167,
+    "longitude": 81.7833,
+    "accessibility": [
+      "wheelchair-friendly",
+      "senior-friendly",
+      "family"
+    ],
+    "wheelchair_access": true,
+    "accessible_toilets": true,
+    "ramps_or_elevators": true,
+    "accessible_parking": true,
+    "verification_status": "verified",
+    "verification_source": "Department of Archaeology & Ampara District Tourism Office",
+    "verified_at": "2026",
+    "accessibility_notes": "Smooth paved walkways and flat sandy terrain allow assisted wheelchair navigation around the main stupa salapatala maluwa.",
+    "facilities": {
+      "washrooms": "Accessible washrooms near main pilgrim entrance gate",
+      "parking": "Flat paved parking area close to stupa perimeter",
+      "firstAid": "Available at temple administration office & Ampara Hospital (16 km)",
+      "steps": "Minimal flat ramps available to outer precinct"
+    },
+    "localServices": [
+      {
+        "id": "srv-deg-1",
+        "type": "Registered Guide",
+        "name": "Ampara Heritage Guides Association",
+        "contact": "063-2222100",
+        "verified": true,
+        "district": "Ampara"
+      },
+      {
+        "id": "srv-deg-2",
+        "type": "Tuk-Tuk Stand",
+        "name": "Deegawapi Junction Stand",
+        "fairRatePerKm": 110,
+        "verified": true,
+        "district": "Ampara"
+      }
+    ],
+    "budget_level": "Budget",
+    "estimated_cost": 0,
+    "entryFeeLKR": 0,
+    "best_time_to_visit": "November to April (Early morning or late afternoon)",
+    "opening_hours": "06:00 AM – 07:00 PM daily"
+  },
+  {
+    "id": "oluvil-lighthouse",
+    "name": "Oluvil Lighthouse & Coastal Walk",
+    "region": "Eastern",
+    "district": "Ampara",
+    "category": "Beach",
+    "short_description": "Modern coastal landmark standing sentinel over eastern fishing harbors with roadside flat sea views.",
+    "description": "Constructed in 1999 as the first lighthouse erected in post-independence Sri Lanka, Oluvil Lighthouse is an impressive white octagonal cylindrical tower. Roadside viewing areas and paved harbor walkways offer flat, accessible vantage points to take in the Indian Ocean coastline.",
+    "image_url": "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=80",
+    "latitude": 7.2917,
+    "longitude": 81.8667,
+    "accessibility": [
+      "senior-friendly",
+      "family"
+    ],
+    "wheelchair_access": false,
+    "accessible_toilets": false,
+    "ramps_or_elevators": false,
+    "accessible_parking": true,
+    "verification_status": "partially_verified",
+    "verification_source": "Sri Lanka Ports Authority & Eastern Province Tourism",
+    "verified_at": "2026",
+    "accessibility_notes": "Roadside and harbor perimeter are flat with convenient drop-offs. Entering the interior of the tower requires climbing narrow spiral stairs.",
+    "facilities": {
+      "washrooms": "Limited facilities nearby; local cafes along main coastal road",
+      "parking": "Roadside flat parking with immediate sea view",
+      "firstAid": "Oluvil Base Hospital (2 km)",
+      "steps": "Flat coastal path along road; sandy beach unsuitable for wheelchairs"
+    },
+    "localServices": [
+      {
+        "id": "srv-olu-1",
+        "type": "Local Transport",
+        "name": "Oluvil Junction Three-Wheelers",
+        "fairRatePerKm": 110,
+        "verified": true,
+        "district": "Ampara"
+      }
+    ],
+    "budget_level": "Budget",
+    "estimated_cost": 0,
+    "entryFeeLKR": 0,
+    "best_time_to_visit": "Year-round (Best for sunrise over eastern horizon)",
+    "opening_hours": "Grounds open daylight hours 06:00 AM – 06:00 PM"
   }
 ]
