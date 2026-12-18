@@ -1,4 +1,4 @@
-# 🧭 CeylonCompass (Ceylon Tours)
+# 🧭 SerendipGo (Ceylon Tours)
 
 > **AI-Powered Fair-Rate & Accessible Tourism Platform for Sri Lanka**  
 > *Discover Sri Lanka your way — accessible, verified, budget-conscious, and culturally connected.*
